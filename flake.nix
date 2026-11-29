@@ -26,6 +26,10 @@
     dotfiles.url = "github:ruiiiijiiiiang/dotfiles";
     file_clipper.url = "github:ruiiiijiiiiang/file_clipper";
     flake-parts.url = "github:hercules-ci/flake-parts";
+    framework-fingerprint-led-blink = {
+      url = "github:sophronesis/nix-framework-fingerprint-led-blink";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -57,7 +61,10 @@
     };
     sdctl.url = "github:ruiiiijiiiiang/sdctl";
     website.url = "github:ruiiiijiiiiang/website";
-    wezterm.url = "github:wezterm/wezterm?dir=nix";
+    wezterm = {
+      url = "github:wezterm/wezterm?dir=nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     windsurf.url = "github:Exafunction/windsurf.nvim";
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";

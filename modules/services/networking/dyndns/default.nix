@@ -28,5 +28,15 @@ in
       ipv6 = true;
       proxied = false;
     };
+
+    systemd.services.cloudflare-dyndns = {
+      wants = [ "network-online.target" ];
+      after = [ "network-online.target" ];
+
+      serviceConfig = {
+        Restart = "on-failure";
+        RestartSec = "30s";
+      };
+    };
   };
 }

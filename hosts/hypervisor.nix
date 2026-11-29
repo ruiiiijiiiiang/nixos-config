@@ -176,7 +176,6 @@ in
         cockpit.enable = true;
         loki.agent.enable = true;
         prometheus.exporters = {
-          libvirt.enable = true;
           nginx.enable = true;
           node.enable = true;
           smartctl.enable = true;

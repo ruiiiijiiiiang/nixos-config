@@ -44,7 +44,6 @@ in
 
       zwave-js-ui = {
         image = "docker.io/zwavejs/zwave-js-ui:latest";
-        dependsOn = [ "homeassistant" ];
         volumes = [ "/var/lib/zwave-js-ui:/usr/src/app/store" ];
         networks = [ "host" ];
         environment = {
@@ -61,7 +60,6 @@ in
 
       matter-server = {
         image = "ghcr.io/matter-js/python-matter-server:stable";
-        dependsOn = [ "homeassistant" ];
         volumes = [ "/var/lib/matter-server:/data" ];
         networks = [ "host" ];
         labels = {
