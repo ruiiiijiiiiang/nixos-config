@@ -89,16 +89,21 @@ jobs:
           STORE_PATH: ${{ steps.expected.outputs.store_path }}
           VM_APP_IP: ${{ steps.destination.outputs.ip }}
         run: |
-          if ssh -o BatchMode=yes "root@$VM_APP_IP" nix path-info "$STORE_PATH" > /dev/null 2>&1; then
-            echo 'hit=true' >> "$GITHUB_OUTPUT"
-            echo "Already in Harmonia: $STORE_PATH" >> "$GITHUB_STEP_SUMMARY"
+          if invalid_path=$(ssh -o BatchMode=yes "root@$VM_APP_IP" nix-store --check-validity --print-invalid "$STORE_PATH"); then
+            :
           else
             status=$?
-            if [ "$status" -ne 1 ]; then
-              echo "Could not check the vm-app store (SSH exit status $status)." >&2
-              exit "$status"
-            fi
+            echo "Could not check the vm-app store (SSH exit status $status)." >&2
+            exit "$status"
+          fi
+          if [ -z "$invalid_path" ]; then
+            echo 'hit=true' >> "$GITHUB_OUTPUT"
+            echo "Already in Harmonia: $STORE_PATH" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$invalid_path" = "$STORE_PATH" ]; then
             echo 'hit=false' >> "$GITHUB_OUTPUT"
+          else
+            echo "Unexpected output checking the vm-app store: $invalid_path" >&2
+            exit 1
           fi
 
       - name: Build missing system closure
