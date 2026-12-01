@@ -38,8 +38,5 @@ in
     };
 
     systemd.coredump.enable = false;
-
-    environment.memoryAllocator.provider = "scudo";
-    environment.variables.SCUDO_OPTIONS = "zero_contents=1";
   };
 }
