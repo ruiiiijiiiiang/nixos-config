@@ -105,7 +105,6 @@ in
       inputs.llm-agents.packages.${stdenv.hostPlatform.system}.copilot-cli
       inputs.llm-agents.packages.${stdenv.hostPlatform.system}.copilot-language-server
       inputs.llm-agents.packages.${stdenv.hostPlatform.system}.opencode
-      inputs.windsurf.packages.${stdenv.hostPlatform.system}.codeium-lsp
 
       # Development Tools
       bash-language-server

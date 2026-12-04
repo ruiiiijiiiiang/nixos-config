@@ -501,7 +501,7 @@ in
               }
               {
                 "Krawl" = {
-                  icon = "https://raw.githubusercontent.com/BlessedRebuS/Krawl/refs/heads/main/img/krawl-svg.svg";
+                  icon = "https://raw.githubusercontent.com/BlessedRebuS/Krawl/refs/heads/main/docs/img/krawl-svg.svg";
                   href = "https://${subdomains.vm-public.krawl}.${domain}/krawl-honeypot-dashboard";
                   description = "Honeypot Dashboard";
                   siteMonitor = "https://${subdomains.vm-public.krawl}.${domain}/krawl-honeypot-dashboard";
@@ -514,15 +514,6 @@ in
         bookmarks = [
           {
             "External" = [
-              {
-                "Calendar Parser" = [
-                  {
-                    icon = "p-cal";
-                    href = "https://calendar-parse.ruiiiijiiiiang.deno.net";
-                    description = "Parse CSV Calendar";
-                  }
-                ];
-              }
               {
                 "Bento PDF" = [
                   {
