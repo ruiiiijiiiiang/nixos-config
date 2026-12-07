@@ -128,7 +128,7 @@ in
       '';
     };
 
-    custom.services.infra.protondrive.uploads = {
+    custom.services.infra.proton-drive.uploads = {
       paperless = {
         sourcePaths = [ "${cfg.storagePath}/paperless/media/documents/originals" ];
         remotePath = "paperless";

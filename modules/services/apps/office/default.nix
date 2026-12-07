@@ -5,6 +5,6 @@
     ./nextcloud
     ./opencloud
     ./paperless
-    ./stirlingpdf
+    ./stirling-pdf
   ];
 }

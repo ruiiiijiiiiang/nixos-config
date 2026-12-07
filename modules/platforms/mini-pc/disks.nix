@@ -7,7 +7,7 @@
 }:
 let
   inherit (consts) hardware;
-  cfg = config.custom.platforms.minipc.disks;
+  cfg = config.custom.platforms.mini-pc.disks;
   guestLvs =
     lib.mapAttrs
       (name: guest: {
@@ -24,7 +24,7 @@ in
     inputs.disko.nixosModules.disko
   ];
 
-  options.custom.platforms.minipc.disks = with lib; {
+  options.custom.platforms.mini-pc.disks = with lib; {
     enable = mkEnableOption "Enable MiniPC disk layout";
     volumeGroup = mkOption {
       type = types.str;

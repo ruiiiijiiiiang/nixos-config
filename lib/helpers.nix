@@ -65,7 +65,7 @@ rec {
         gatus = config.custom.services.observability.gatus.enable;
         grafana = config.custom.services.observability.grafana.enable;
         harmonia = config.custom.services.infra.harmonia.enable;
-        homeassistant = config.custom.services.apps.tools.homeassistant.enable;
+        homeassistant = config.custom.services.apps.tools.home-assistant.enable;
         homepage = config.custom.services.apps.web.homepage.enable;
         immich = config.custom.services.apps.media.immich.enable;
         jellyfin = config.custom.services.apps.media.jellyfin.enable;
@@ -94,7 +94,7 @@ rec {
         reitti = config.custom.services.apps.location.reitti.enable;
         scanopy = config.custom.services.observability.scanopy.server.enable;
         searxng = config.custom.services.apps.web.searxng.enable;
-        stirlingpdf = config.custom.services.apps.office.stirlingpdf.enable;
+        stirlingpdf = config.custom.services.apps.office.stirling-pdf.enable;
         syncthing = config.custom.services.apps.tools.syncthing.enable;
         termix = config.custom.services.observability.termix.enable;
         vaultwarden = config.custom.services.apps.auth.vaultwarden.enable;
@@ -102,7 +102,7 @@ rec {
         website = config.custom.services.apps.web.website.enable;
         yourls = config.custom.services.apps.web.yourls.enable;
         zeroclaw = config.custom.services.apps.ai.zeroclaw.enable;
-        zwave = config.custom.services.apps.tools.homeassistant.enable;
+        zwave = config.custom.services.apps.tools.home-assistant.enable;
       };
       subdomainSet = subdomains.${config.networking.hostName} or { };
     in

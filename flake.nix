@@ -40,6 +40,10 @@
     };
     lazynmap.url = "github:ruiiiijiiiiang/lazynmap";
     llm-agents.url = "github:numtide/llm-agents.nix";
+    mddog = {
+      url = "github:qu8n/mddog";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     nixos-cis-validator = {
@@ -60,6 +64,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sdctl.url = "github:ruiiiijiiiiang/sdctl";
+    calinator = {
+      url = "github:smanookian/calinator";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     website.url = "github:ruiiiijiiiiang/website";
     wezterm = {
       url = "github:wezterm/wezterm?dir=nix";

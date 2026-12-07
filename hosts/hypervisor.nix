@@ -20,7 +20,7 @@ in
   networking.hostName = hostName;
 
   custom = {
-    platforms.minipc = {
+    platforms.mini-pc = {
       hardware.enable = true;
       disks = {
         enable = true;

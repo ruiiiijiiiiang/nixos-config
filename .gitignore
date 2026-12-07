@@ -10,6 +10,7 @@ logs
 .agents
 .codebase-memory
 .ruff_cache
+.stignore
 
 # Terraform runtime state and operator-specific inputs.
 **/.terraform/

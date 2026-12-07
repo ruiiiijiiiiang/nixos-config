@@ -160,7 +160,7 @@ in
     };
 
     custom.services.infra = {
-      protondrive.uploads = {
+      proton-drive.uploads = {
         immich = {
           sourcePaths = [
             "${cfg.storagePath}/immich/upload"

@@ -36,7 +36,10 @@ in
     };
 
     services = {
-      apps.tools.syncthing.enable = true;
+      apps.tools = {
+        lan-mouse.enable = true;
+        syncthing.enable = true;
+      };
 
       infra = {
         podman.enable = true;

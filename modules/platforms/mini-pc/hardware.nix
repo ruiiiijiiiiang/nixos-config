@@ -1,9 +1,9 @@
 { config, lib, ... }:
 let
-  cfg = config.custom.platforms.minipc.hardware;
+  cfg = config.custom.platforms.mini-pc.hardware;
 in
 {
-  options.custom.platforms.minipc.hardware = with lib; {
+  options.custom.platforms.mini-pc.hardware = with lib; {
     enable = mkEnableOption "Enable MiniPC hardware settings";
   };
 

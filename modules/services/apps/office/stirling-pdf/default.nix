@@ -14,11 +14,11 @@ let
     oci-uids
     ;
   inherit (helpers) mkVirtualHost;
-  cfg = config.custom.services.apps.office.stirlingpdf;
+  cfg = config.custom.services.apps.office.stirling-pdf;
   fqdn = "${subdomains.${config.networking.hostName}.stirlingpdf}.${domain}";
 in
 {
-  options.custom.services.apps.office.stirlingpdf = with lib; {
+  options.custom.services.apps.office.stirling-pdf = with lib; {
     enable = mkEnableOption "Enable Stirling-PDF";
   };
 

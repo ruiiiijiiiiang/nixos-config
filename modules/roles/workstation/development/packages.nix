@@ -43,7 +43,9 @@ in
       gnupg
       imagemagick
       inputs.agenix.packages.${stdenv.hostPlatform.system}.default
+      inputs.calinator.packages.${stdenv.hostPlatform.system}.default
       inputs.lazynmap.packages.${stdenv.hostPlatform.system}.default
+      inputs.mddog.packages.${stdenv.hostPlatform.system}.default
       inputs.pyroclear.packages.${stdenv.hostPlatform.system}.default
       inputs.rs-top.packages.${stdenv.hostPlatform.system}.default
       kmon

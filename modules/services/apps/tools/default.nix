@@ -3,8 +3,9 @@
     ./arr
     ./atuin
     ./changedetection
-    ./homeassistant
+    ./home-assistant
     ./karakeep
+    ./lan-mouse
     ./mealie
     ./microbin
     ./ovumcy

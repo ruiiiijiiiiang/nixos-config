@@ -159,7 +159,7 @@ in
       };
     };
 
-    custom.services.infra.protondrive.uploads = {
+    custom.services.infra.proton-drive.uploads = {
       opencloud = {
         sourcePaths = [ "${cfg.storagePath}/opencloud/storage/users" ];
         remotePath = "opencloud";

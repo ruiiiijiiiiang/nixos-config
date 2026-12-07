@@ -14,12 +14,12 @@ let
     hardware
     ;
   inherit (helpers) mkVirtualHost mkNotifyService;
-  cfg = config.custom.services.apps.tools.homeassistant;
+  cfg = config.custom.services.apps.tools.home-assistant;
   ha-fqdn = "${subdomains.${config.networking.hostName}.homeassistant}.${domain}";
   zwave-fqdn = "${subdomains.${config.networking.hostName}.zwave}.${domain}";
 in
 {
-  options.custom.services.apps.tools.homeassistant = with lib; {
+  options.custom.services.apps.tools.home-assistant = with lib; {
     enable = mkEnableOption "Enable Home Assistant";
   };
 

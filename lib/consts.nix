@@ -225,6 +225,7 @@ rec {
     jellyfin = 8096;
     karakeep = 8084;
     krawl = 5002;
+    lan-mouse = 4242;
     librechat = 3080;
     loki = {
       server = 3100;

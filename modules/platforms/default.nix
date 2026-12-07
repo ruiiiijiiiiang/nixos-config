@@ -3,7 +3,7 @@
     ./cloud
     ./desktop
     ./laptop
-    ./minipc
+    ./mini-pc
     ./pi
     ./vm
   ];

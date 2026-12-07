@@ -42,7 +42,7 @@ in
         };
       };
 
-      apps.tools.homeassistant.enable = true;
+      apps.tools.home-assistant.enable = true;
 
       infra = {
         podman = {

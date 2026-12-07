@@ -9,12 +9,12 @@ let
   inherit (config.networking) hostName;
   inherit (consts) domain addresses vlan-ids;
   inherit (helpers) getHostAddress getGatewayAddress getHostSubnet;
-  cfg = config.custom.platforms.minipc.networking;
+  cfg = config.custom.platforms.mini-pc.networking;
   vlanInterface = "${cfg.lanBridge}.${toString cfg.vlanId}";
 in
 {
-  options.custom.platforms.minipc.networking = with lib; {
-    enable = mkEnableOption "Enable minipc networking";
+  options.custom.platforms.mini-pc.networking = with lib; {
+    enable = mkEnableOption "Enable Mini PC networking";
     lanInterface = mkOption {
       type = types.nullOr types.str;
       default = null;

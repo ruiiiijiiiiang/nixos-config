@@ -6,7 +6,7 @@
 }:
 let
   inherit (config.networking) hostName;
-  cfg = config.custom.services.infra.protondrive;
+  cfg = config.custom.services.infra.proton-drive;
 
   serviceName = "proton-drive-upload";
   serviceUser = serviceName;
@@ -234,7 +234,7 @@ let
   };
 in
 {
-  options.custom.services.infra.protondrive = with lib; {
+  options.custom.services.infra.proton-drive = with lib; {
     enable = mkEnableOption "Enable original-file uploads to Proton Drive";
     schedule = mkOption {
       type = types.str;
@@ -287,11 +287,11 @@ in
     assertions = [
       {
         assertion = cfg.uploads != { };
-        message = "custom.services.infra.protondrive.uploads must contain at least one upload definition.";
+        message = "custom.services.infra.proton-drive.uploads must contain at least one upload definition.";
       }
       {
         assertion = lib.hasPrefix "/my-files/" cfg.remoteRoot;
-        message = "custom.services.infra.protondrive.remoteRoot must be below /my-files.";
+        message = "custom.services.infra.proton-drive.remoteRoot must be below /my-files.";
       }
       {
         assertion = lib.all (

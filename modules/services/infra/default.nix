@@ -4,7 +4,7 @@
     ./hypervisor
     ./nfs
     ./podman
-    ./protondrive
+    ./proton-drive
     ./restic
     ./smartd
   ];

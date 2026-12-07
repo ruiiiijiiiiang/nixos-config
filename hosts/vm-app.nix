@@ -101,7 +101,7 @@ in
             path = databaseBackupPath;
           };
         };
-        protondrive = {
+        proton-drive = {
           enable = true;
           schedule = task-schedules.vm-app.protondrive-upload;
         };

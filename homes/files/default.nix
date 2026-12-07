@@ -3,9 +3,9 @@
     ./agents.nix
     ./goofcord.nix
     ./kwallet.nix
-    ./protonmail.nix
+    ./proton-mail.nix
     ./vivaldi.nix
-    ./xwaylandvideobridge.nix
+    ./xwayland-video-bridge.nix
     ./opencloud.nix
   ];
 }

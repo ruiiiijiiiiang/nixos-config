@@ -61,7 +61,7 @@ in
         ]
         ++ lib.optional config.custom.services.networking.nginx.enable "crowdsecurity/nginx"
         ++ lib.optional config.custom.services.apps.development.forgejo.enable "crowdsecurity/gitea"
-        ++ lib.optional config.custom.services.apps.tools.homeassistant.enable "crowdsecurity/home-assistant";
+        ++ lib.optional config.custom.services.apps.tools.home-assistant.enable "crowdsecurity/home-assistant";
 
         settings = {
           parsers = {
@@ -100,7 +100,7 @@ in
               journalctl_filter = [ "_SYSTEMD_UNIT=podman-forgejo-server.service" ];
               labels.type = "gitea";
             })
-            ++ (lib.optional config.custom.services.apps.tools.homeassistant.enable {
+            ++ (lib.optional config.custom.services.apps.tools.home-assistant.enable {
               source = "file";
               filenames = [ "/var/lib/home-assistant/home-assistant.log" ];
               labels.type = "home-assistant";
