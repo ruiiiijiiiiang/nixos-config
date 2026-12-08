@@ -1,7 +1,6 @@
 {
   config,
   consts,
-  inputs,
   lib,
   pkgs,
   ...
@@ -18,7 +17,7 @@ in
   config = lib.mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
       # Scanning & Recon
-      inputs.lazynmap.packages.${stdenv.hostPlatform.system}.default
+      lazynmap
       masscan
       netcat
       nmap

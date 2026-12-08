@@ -23,7 +23,10 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dotfiles.url = "github:ruiiiijiiiiang/dotfiles";
+    dotfiles = {
+      url = "github:ruiiiijiiiiang/dotfiles";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     file_clipper.url = "github:ruiiiijiiiiang/file_clipper";
     flake-parts.url = "github:hercules-ci/flake-parts";
     framework-fingerprint-led-blink = {
@@ -38,25 +41,24 @@
       url = "github:ruiiiijiiiiang/infrastructure-memory";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    lazynmap.url = "github:ruiiiijiiiiang/lazynmap";
     llm-agents.url = "github:numtide/llm-agents.nix";
     mddog = {
       url = "github:qu8n/mddog";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     nixos-cis-validator = {
       url = "github:ruiiiijiiiiang/nixos-cis-validator";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixos-vm-provisioner = {
       url = "github:ruiiiijiiiiang/nixos-vm-provisioner";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia.url = "github:noctalia-dev/noctalia";
-    noxdir.url = "github:crumbyte/noxdir";
     pyroclear.url = "github:shreyanth-sureshkrishnaa/pyroclear";
     rs-top.url = "github:ruiiiijiiiiang/rs-top";
     rust-overlay = {
@@ -69,10 +71,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     website.url = "github:ruiiiijiiiiang/website";
-    wezterm = {
-      url = "github:wezterm/wezterm?dir=nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";

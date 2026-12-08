@@ -83,6 +83,10 @@ let
         paths = [ ".config/kitty" ];
       }
       {
+        name = "matcha";
+        paths = [ ".config/matcha/themes/catppuccin-frappe.json" ];
+      }
+      {
         name = "nvim";
         paths = [
           {

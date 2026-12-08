@@ -1,7 +1,6 @@
 {
   config,
   consts,
-  inputs,
   lib,
   pkgs,
   ...
@@ -57,7 +56,6 @@ in
           pkgs.libsecret
         ];
       };
-      neovim.package = inputs.neovim-nightly-overlay.packages.${pkgs.system}.default;
       wireshark = {
         enable = true;
         package = pkgs.wireshark;
