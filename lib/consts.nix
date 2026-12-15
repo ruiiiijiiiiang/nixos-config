@@ -440,6 +440,7 @@ rec {
       trivy-scan = "*-*-* 03:10:00";
       restic-backup = "*-*-* 06:30:00";
       restic-backup-remote = "*-*-* 06:45:00";
+      restic-maintenance-remote = "Mon *-*-* 12:00:00";
     };
     pi = {
       podman-update = "*-*-* 03:00:00";
@@ -449,6 +450,7 @@ rec {
       trivy-scan = "*-*-* 03:15:00";
       restic-backup = "*-*-* 06:35:00";
       restic-backup-remote = "*-*-* 06:50:00";
+      restic-maintenance-remote = "Tue *-*-* 12:00:00";
       pihole-update-gravity = "Sun *-*-* 04:00:00";
     };
     vm-app = {
@@ -456,14 +458,15 @@ rec {
       trivy-scan = "*-*-* 03:25:00";
       restic-backup = "*-*-* 04:00:00";
       restic-backup-remote = "*-*-* 04:15:00";
+      restic-maintenance-remote = "Sun *-*-* 12:00:00";
       container-db-backup = "30 3 * * *";
-      protondrive-upload = "Mon *-*-* 06:00:00";
     };
     vm-monitor = {
       podman-update = "*-*-* 03:30:00";
       trivy-scan = "*-*-* 03:50:00";
       restic-backup = "*-*-* 06:45:00";
       restic-backup-remote = "*-*-* 07:00:00";
+      restic-maintenance-remote = "Wed *-*-* 12:00:00";
       container-db-backup = "45 3 * * *";
     };
     vm-public = {

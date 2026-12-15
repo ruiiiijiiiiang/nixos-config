@@ -23,7 +23,6 @@ let
     ;
   cfg = config.custom.services.apps.development.forgejo;
   fqdn = "${subdomains.${config.networking.hostName}.forgejo}.${domain}";
-  resticExcludePaths = [ "/var/lib/forgejo/cache" ];
   runnerConfig = pkgs.writeText "forgejo-runner-config.yaml" /* yaml */ ''
     container:
       network: "podman"
@@ -185,10 +184,6 @@ in
           send_timeout 600s;
         '';
       };
-    };
-
-    custom.services.infra.restic = {
-      extraExcludes = resticExcludePaths;
     };
   };
 }

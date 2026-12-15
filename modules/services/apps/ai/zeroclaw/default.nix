@@ -29,8 +29,8 @@ in
         user = "${toString oci-uids.zeroclaw}:${toString oci-uids.zeroclaw}";
         ports = [ "${addresses.localhost}:${toString ports.zeroclaw}:${toString ports.zeroclaw}" ];
         environment = {
-          ZEROCLAW_gateway__host = "0.0.0.0";
-          ZEROCLAW_gateway__port = "42617";
+          ZEROCLAW_gateway__host = addresses.any;
+          ZEROCLAW_gateway__port = toString ports.zeroclaw;
           ZEROCLAW_gateway__allow_public_bind = "true";
         };
         volumes = [ "/var/lib/zeroclaw:/zeroclaw-data" ];

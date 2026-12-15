@@ -1,6 +1,4 @@
-{ consts, ... }:
 let
-  inherit (consts) task-schedules;
   hostName = "vm-app";
   lanInterface = "lan0";
   storagePath = "/mnt/usb-hdd-0/${hostName}/storage";
@@ -101,15 +99,13 @@ in
             path = databaseBackupPath;
           };
         };
-        proton-drive = {
-          enable = true;
-          schedule = task-schedules.vm-app.protondrive-upload;
-        };
         restic = {
           enable = true;
           repo = backupPath;
-          localPaths = [ storagePath ];
-          remotePaths = [ databaseBackupPath ];
+          extraPaths = [
+            storagePath
+            databaseBackupPath
+          ];
         };
       };
 

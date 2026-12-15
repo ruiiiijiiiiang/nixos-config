@@ -129,10 +129,6 @@ in
     }
 
     (lib.mkIf cfg.enable {
-      custom.services.infra.restic = {
-        extraExcludes = lib.optionals cfg.autoBackup.enable databasePaths;
-      };
-
       virtualisation = {
         podman = {
           enable = true;

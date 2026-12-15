@@ -158,12 +158,5 @@ in
         port = ports.onlyoffice;
       };
     };
-
-    custom.services.infra.proton-drive.uploads = {
-      opencloud = {
-        sourcePaths = [ "${cfg.storagePath}/opencloud/storage/users" ];
-        remotePath = "opencloud";
-      };
-    };
   };
 }

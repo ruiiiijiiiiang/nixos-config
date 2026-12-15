@@ -15,6 +15,8 @@ let
     ;
   inherit (helpers) getEnabledServices;
   cfg = config.custom.services.networking.nginx;
+  accessLogEnabled = config.custom.services.observability.loki.agent.enable;
+  accessLog = "/var/log/nginx/request-issues.log";
   subdomainList = lib.unique (
     lib.attrValues (getEnabledServices {
       inherit config;
@@ -50,7 +52,30 @@ in
         recommendedGzipSettings = true;
         recommendedOptimisation = true;
 
-        appendHttpConfig = ''
+        appendHttpConfig = /* nginx */ ''
+          ${lib.optionalString accessLogEnabled /* nginx */ ''
+            # Nginx reports request time in seconds with millisecond precision.
+            map $request_time $log_slow_request {
+              default 0;
+              ~^[1-9] 1;
+            }
+
+            map "$status:$log_slow_request" $log_request_issue {
+              default 0;
+              ~^5     1;
+              ~:1$    1;
+            }
+
+            log_format request_issues escape=json
+              '{"timestamp":"$time_iso8601","vhost":"$server_name",'
+              '"status":"$status","upstream_status":"$upstream_status",'
+              '"request_time":"$request_time","upstream_response_time":"$upstream_response_time",'
+              '"slow":$log_slow_request}';
+
+            access_log /var/log/nginx/access.log combined;
+            access_log ${accessLog} request_issues if=$log_request_issue;
+          ''}
+
           allow ${addresses.localhost};
           allow ${addresses.localhost-v6};
           allow ${addresses.home.network};
@@ -97,6 +122,33 @@ in
       };
     };
 
+    environment.etc."alloy/loki-nginx-access.alloy" = lib.mkIf accessLogEnabled {
+      text = /* alloy */ ''
+        loki.source.file "nixos_nginx_access" {
+          targets = [{
+            __path__ = "${accessLog}",
+            host     = "${config.networking.hostName}",
+            job      = "nginx-access",
+          }]
+          forward_to = [loki.process.nixos_nginx_access.receiver]
+        }
+
+        loki.process "nixos_nginx_access" {
+          forward_to = [loki.write.nixos_loki_remote.receiver]
+
+          stage.json {
+            expressions = { timestamp = "timestamp" }
+          }
+
+          stage.timestamp {
+            source            = "timestamp"
+            format            = "RFC3339"
+            action_on_failure = "skip"
+          }
+        }
+      '';
+    };
+
     users.users.nginx = {
       isSystemUser = true;
       group = "nginx";
@@ -118,10 +170,12 @@ in
       });
     };
 
-    systemd.services = lib.genAttrs (map (fqdn: "acme-${fqdn}") acmeFqdns) (fqdn: {
-      environment = {
-        LEGO_DISABLE_CNAME_SUPPORT = "true";
+    systemd.services =
+      lib.genAttrs (map (fqdn: "acme-${fqdn}") acmeFqdns) (_: {
+        environment.LEGO_DISABLE_CNAME_SUPPORT = "true";
+      })
+      // lib.optionalAttrs accessLogEnabled {
+        alloy.serviceConfig.SupplementaryGroups = [ config.services.nginx.group ];
       };
-    });
   };
 }

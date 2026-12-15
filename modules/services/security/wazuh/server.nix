@@ -68,18 +68,5 @@ in
         proxy_set_header X-Email $email;
       '';
     };
-
-    custom.services.infra.restic = {
-      localPaths = [
-        "/var/ossec/etc"
-        "/var/lib/wazuh-certificates"
-        "/var/lib/wazuh-credentials"
-      ];
-      remotePaths = [
-        "/var/ossec/etc"
-        "/var/lib/wazuh-certificates"
-        "/var/lib/wazuh-credentials"
-      ];
-    };
   };
 }

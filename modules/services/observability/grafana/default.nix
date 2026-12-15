@@ -18,11 +18,6 @@ let
   inherit (helpers) mkVirtualHost;
   cfg = config.custom.services.observability.grafana;
   fqdn = "${subdomains.${config.networking.hostName}.grafana}.${domain}";
-  resticExcludePaths = [
-    "${config.services.grafana.dataDir}/plugins"
-    "${config.services.grafana.dataDir}/data/log"
-    "${config.services.grafana.dataDir}/data/unified-search"
-  ];
 
   # Generate the hash by running: nix-prefetch-url <url>
   crowdsec-dashboard = pkgs.fetchurl {
@@ -75,48 +70,19 @@ let
 
   systemd-logs-dashboard = pkgs.writeText "systemd-logs.json" (lib.readFile ./systemd-logs.json);
 
-  grafana-dashboards =
-    pkgs.runCommand "grafana-dashboards"
-      {
-        nativeBuildInputs = [ pkgs.jq ];
-      }
-      /* bash */ ''
-        mkdir -p $out
+  grafana-dashboards = pkgs.runCommand "grafana-dashboards" {
+    nativeBuildInputs = [ pkgs.jq ];
 
-        # Sanitize the json data sources since different dashboards use different names.
-        # When adding a new dashboard, make sure to curl the json and check for datasource.uid.
-        # Add the data source name for sanitization if not present.
-        install_dash() {
-          sed -e 's/''${DS_PROMETHEUS-DNTG}/prometheus/g' \
-              -e 's/''${DS_PROMETHEUS}/prometheus/g' \
-              -e 's/''${ds_prometheus}/prometheus/g' \
-          "$1" > "$out/$2"
-        }
-
-        install_dash ${crowdsec-dashboard} "crowdsec-dashboard.json"
-        install_dash ${libvirt-exporter-dashboard} "libvirt-exporter.json"
-        install_dash ${nginx-exporter-dashboard} "nginx-exporter.json"
-        install_dash ${node-exporter-dashboard} "node-exporter.json"
-        install_dash ${podman-exporter-dashboard} "podman-exporter.json"
-        install_dash ${restic-exporter-dashboard} "restic-exporter.json"
-        install_dash ${smartd-exporter-dashboard} "smartd-exporter.json"
-        install_dash ${wireguard-exporter-dashboard} "wireguard-exporter.json"
-        jq '
-          (.templating.list[] | select(.name == "instance")) |= . + {
-            datasource: {type: "prometheus", uid: "prometheus"},
-            definition: "label_values(nginx_up, instance)",
-            query: "label_values(nginx_up, instance)",
-            options: [],
-            hide: 0,
-            sort: 1,
-            skipUrlSync: false,
-            allValue: ".*",
-            current: {selected: true, text: "All", value: "$__all"}
-          }
-        ' "$out/nginx-exporter.json" > "$out/nginx-exporter.json.tmp"
-        mv "$out/nginx-exporter.json.tmp" "$out/nginx-exporter.json"
-        cp ${systemd-logs-dashboard} $out/systemd-logs.json
-      '';
+    crowdsecDashboard = crowdsec-dashboard;
+    libvirtExporterDashboard = libvirt-exporter-dashboard;
+    nginxExporterDashboard = nginx-exporter-dashboard;
+    nodeExporterDashboard = node-exporter-dashboard;
+    podmanExporterDashboard = podman-exporter-dashboard;
+    resticExporterDashboard = restic-exporter-dashboard;
+    smartdExporterDashboard = smartd-exporter-dashboard;
+    wireguardExporterDashboard = wireguard-exporter-dashboard;
+    systemdLogsDashboard = systemd-logs-dashboard;
+  } (lib.readFile ./prepare-dashboards.sh);
 
 in
 {
@@ -203,10 +169,6 @@ in
         inherit fqdn;
         port = ports.grafana;
       };
-    };
-
-    custom.services.infra.restic = {
-      extraExcludes = resticExcludePaths;
     };
   };
 }
