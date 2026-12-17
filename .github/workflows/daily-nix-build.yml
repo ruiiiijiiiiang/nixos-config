@@ -134,7 +134,7 @@ jobs:
           set -euo pipefail
           host=$1
           store_path=$2
-          root=/var/lib/nix-cache-roots
+          root=/nix/var/nix/gcroots/daily-builds
           test -d "$root"
           test -d "$store_path"
           tmp=$(mktemp -d "$root/.${host}.XXXXXX")
