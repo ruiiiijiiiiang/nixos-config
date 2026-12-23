@@ -19,7 +19,7 @@ let
   cfg = config.custom.services.apps.media.immich;
   fqdn = "${subdomains.${config.networking.hostName}.immich}.${domain}";
   hasGpuPassthrough = config.custom.platforms.vm.hardware.gpuPassthrough;
-  immich-version = "v3.4.1";
+  immich-version = "v4.0.1";
 in
 {
   options.custom.services.apps.media.immich = with lib; {
@@ -92,12 +92,13 @@ in
         environment = {
           REDIS_HOSTNAME = addresses.localhost;
           DB_HOSTNAME = addresses.localhost;
-          IMMICH_MACHINE_LEARNING_URL = "http://localhost:3003";
+          IMMICH_CONFIG_MACHINE_LEARNING_URLS = "http://localhost:3003";
           TZ = timeZone;
         };
         environmentFiles = [ config.age.secrets.immich-env.path ];
         volumes = [
           "${cfg.storagePath}/immich:/usr/src/app/upload"
+          "/var/lib/immich/server-cache:/cache"
           "/etc/localtime:/etc/localtime:ro"
         ];
       };
@@ -135,6 +136,7 @@ in
       tmpfiles.rules = [
         "d /var/lib/immich/postgres 0700 ${toString oci-uids.postgres} ${toString oci-uids.postgres} - -"
         "d /var/lib/immich/model-cache 0755 ${toString oci-uids.immich} ${toString oci-uids.immich} - -"
+        "d /var/lib/immich/server-cache 0755 ${toString oci-uids.immich} ${toString oci-uids.immich} - -"
         "d ${cfg.storagePath}/immich 0755 ${toString oci-uids.immich} ${toString oci-uids.immich} - -"
       ];
 

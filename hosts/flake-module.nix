@@ -156,7 +156,6 @@ in
     };
 
     hypervisor = mkHost "hypervisor" {
-      hardware = [ inputs.nixos-hardware.nixosModules.minisforum-um690 ];
       homeConfig = ../homes/configs/headless.nix;
     };
 

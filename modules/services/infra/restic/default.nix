@@ -31,6 +31,7 @@ let
     ++ optional apps.development.forgejo.enable "/var/lib/forgejo/cache"
     ++ optionals apps.media.immich.enable [
       "/var/lib/immich/model-cache"
+      "/var/lib/immich/server-cache"
       "${apps.media.immich.storagePath}/immich/thumbs"
       "${apps.media.immich.storagePath}/immich/encoded-video"
     ]
