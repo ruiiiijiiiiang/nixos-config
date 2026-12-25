@@ -114,9 +114,9 @@ in
         types.submodule {
           options = {
             autoStart = mkOption {
-              type = types.bool;
+              type = types.nullOr types.bool;
               default = true;
-              description = "Whether to start the VM automatically.";
+              description = "Desired VM power state. Null preserves the existing state.";
             };
             pciDevices = mkOption {
               type = types.listOf types.attrs;

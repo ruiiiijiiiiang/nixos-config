@@ -82,7 +82,7 @@ in
             };
 
             vm-app = {
-              autoStart = false;
+              autoStart = null;
               pciDevices = [
                 {
                   address = hardware.gpu.address;
