@@ -564,16 +564,39 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798406645,
-        "narHash": "sha256-BsEAN3wZfxZgj7udYf+6woH9yB7QxO+jRDTMPjx7TYw=",
+        "lastModified": 1798418020,
+        "narHash": "sha256-vKBnO1v8RmYUEDgfzLduhAI84zNa94kIv/URAlBdyes=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "cd84787edc07d98f2dac4ac0e922853d86765628",
+        "rev": "175cb3f4eee2da1d1013c69de25bc2a2eec32e35",
         "type": "github"
       },
       "original": {
         "owner": "numtide",
         "repo": "llm-agents.nix",
+        "type": "github"
+      }
+    },
+    "mandara": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": [
+          "rust-overlay"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798427269,
+        "narHash": "sha256-ZoJ2eUVyNVw6mzhBseUml1pFBfYQE7aLi03rDNLlJjs=",
+        "owner": "theHamdiz",
+        "repo": "mandara",
+        "rev": "f4f58e2736a4ce732fc1154d8085a37b9ceb6b92",
+        "type": "github"
+      },
+      "original": {
+        "owner": "theHamdiz",
+        "repo": "mandara",
         "type": "github"
       }
     },
@@ -998,6 +1021,7 @@
         "home-manager": "home-manager",
         "infrastructure-memory": "infrastructure-memory",
         "llm-agents": "llm-agents",
+        "mandara": "mandara",
         "mddog": "mddog",
         "nix-flatpak": "nix-flatpak",
         "nixos-cis-validator": "nixos-cis-validator",

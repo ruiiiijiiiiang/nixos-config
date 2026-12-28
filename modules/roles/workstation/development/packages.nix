@@ -7,8 +7,58 @@
 }:
 let
   cfg = config.custom.roles.workstation.development.packages;
+  inherit (pkgs) niri;
+  systemctl = lib.getExe' pkgs.systemd "systemctl";
+  mkNiriSession =
+    shell:
+    let
+      name = "niri-${lib.toLower shell}";
+      launcher = pkgs.writeShellScript "${name}-session" /* bash */ ''
+        export NIRI_CONFIG="$HOME/.config/niri/config-${lib.toLower shell}.kdl"
+        ${lib.getExe niri} validate || exit "$?"
+
+        if ${systemctl} --user --quiet is-active niri.service; then
+          echo "A Niri session is already running." >&2
+          exit 1
+        fi
+
+        # niri-session imports these environments and leaves NIRI_CONFIG in them.
+        cleanup() {
+          ${systemctl} --user unset-environment NIRI_CONFIG
+          ${lib.getExe' pkgs.dbus "dbus-update-activation-environment"} NIRI_CONFIG=
+        }
+        trap cleanup EXIT
+        ${lib.getExe' niri "niri-session"}
+      '';
+    in
+    pkgs.writeText "${name}.desktop" /* ini */ ''
+      [Desktop Entry]
+      Name=Niri (${shell})
+      Exec=${launcher}
+      Type=Application
+      DesktopNames=niri
+    '';
+
+  niriWithShellSessions = pkgs.symlinkJoin {
+    name = "niri-with-shell-sessions-${niri.version}";
+    inherit (niri) meta version;
+    paths = [ niri ];
+    passthru = niri.passthru // {
+      providedSessions = [
+        "niri"
+        "niri-mandara"
+      ];
+    };
+    postBuild = /* bash */ ''
+      # Keep the existing niri session ID for the default login entry.
+      ln -sfn ${mkNiriSession "Noctalia"} "$out/share/wayland-sessions/niri.desktop"
+      ln -s ${mkNiriSession "Mandara"} "$out/share/wayland-sessions/niri-mandara.desktop"
+    '';
+  };
 in
 {
+  imports = [ inputs.mandara.nixosModules.default ];
+
   options.custom.roles.workstation.development.packages = with lib; {
     enable = mkEnableOption "Enable development packages";
   };
@@ -47,7 +97,6 @@ in
       inputs.mddog.packages.${stdenv.hostPlatform.system}.default
       inputs.pyroclear.packages.${stdenv.hostPlatform.system}.default
       inputs.rs-top.packages.${stdenv.hostPlatform.system}.default
-      kmon
       lazyjournal
       lazynmap
       matcha
@@ -68,6 +117,7 @@ in
       yq
 
       # Desktop Apps
+      aerion
       easyeffects
       goofcord
       kdePackages.filelight
@@ -79,7 +129,6 @@ in
       kdePackages.okular
       kdePackages.yakuake
       kitty
-      mission-center
       obsidian
       onlyoffice-desktopeditors
       opencloud-desktop
@@ -135,8 +184,13 @@ in
         nix-direnv.enable = true;
       };
       kdeconnect.enable = true;
+      mandara = {
+        enable = true;
+        services.enable = false;
+      };
       niri = {
         enable = true;
+        package = niriWithShellSessions;
         useNautilus = false;
       };
       nix-index.enable = true;

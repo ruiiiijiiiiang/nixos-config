@@ -42,6 +42,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llm-agents.url = "github:numtide/llm-agents.nix";
+    mandara = {
+      url = "github:theHamdiz/mandara";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        rust-overlay.follows = "rust-overlay";
+      };
+    };
     mddog = {
       url = "github:qu8n/mddog";
       inputs.nixpkgs.follows = "nixpkgs";

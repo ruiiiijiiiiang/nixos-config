@@ -3,6 +3,7 @@
   consts,
   config,
   lib,
+  osConfig,
   ...
 }:
 let
@@ -71,6 +72,24 @@ in
     };
 
     fonts.fontconfig.enable = false;
+
+    systemd.user.services.niri-mandara = lib.mkIf osConfig.programs.mandara.enable {
+      Unit = {
+        Description = "Mandara Shell for the Niri (Mandara) session";
+        Requisite = [ "niri.service" ];
+        PartOf = [ "niri.service" ];
+        After = [ "niri.service" ];
+        ConditionEnvironment = [
+          "WAYLAND_DISPLAY"
+          "NIRI_CONFIG=${home.homeDirectory}/.config/niri/config-mandara.kdl"
+        ];
+      };
+      Service = {
+        ExecStart = lib.getExe osConfig.programs.mandara.package;
+        KillMode = "mixed";
+        Restart = "on-failure";
+      };
+    };
 
     xdg.mimeApps = {
       enable = true;

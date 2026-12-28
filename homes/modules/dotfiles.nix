@@ -8,6 +8,10 @@
 let
   inherit (helpers) linkConfig;
   cfg = config.custom.home.dotfiles;
+  hasShellSessions = lib.elem cfg.host [
+    "desktop"
+    "framework"
+  ];
 
   mkDotfileLink = attrs: linkConfig ({ inherit dotfilesRoot; } // attrs);
 
@@ -52,10 +56,6 @@ let
       {
         name = "lsd";
         paths = [ ".config/lsd" ];
-      }
-      {
-        name = "niri";
-        paths = [ ".config/niri/config.kdl" ];
       }
       {
         name = "starship";
@@ -121,61 +121,32 @@ let
     ]
   );
 
-  desktopLinks = lib.foldl' lib.recursiveUpdate { } (
-    map mkDotfileLink [
-      {
-        name = "niri";
-        paths = [
-          {
-            src = ".config/niri/host-desktop.kdl";
-            target = ".config/niri/host.kdl";
-          }
-          {
-            src = ".config/niri/shell-noctalia.kdl";
-            target = ".config/niri/shell.kdl";
-          }
-        ];
-      }
-      {
-        name = "noctalia";
-        paths = [
-          ".config/noctalia/colorschemes"
-          {
-            src = ".config/noctalia/settings-desktop.json";
-            target = ".config/noctalia/settings.json";
-          }
-        ];
-      }
-    ]
-  );
-
-  frameworkLinks = lib.foldl' lib.recursiveUpdate { } (
-    map mkDotfileLink [
-      {
-        name = "niri";
-        paths = [
-          {
-            src = ".config/niri/host-framework.kdl";
-            target = ".config/niri/host.kdl";
-          }
-          {
-            src = ".config/niri/shell-noctalia.kdl";
-            target = ".config/niri/shell.kdl";
-          }
-        ];
-      }
-      {
-        name = "noctalia";
-        paths = [
-          ".config/noctalia/colorschemes"
-          {
-            src = ".config/noctalia/settings-framework.json";
-            target = ".config/noctalia/settings.json";
-          }
-        ];
-      }
-    ]
-  );
+  workstationHostLinks =
+    host:
+    mkDotfileLink {
+      name = "niri";
+      paths = [
+        ".config/niri/base.kdl"
+        ".config/niri/config-mandara.kdl"
+        ".config/niri/config-noctalia.kdl"
+        ".config/niri/shell-mandara.kdl"
+        ".config/niri/shell-noctalia.kdl"
+        {
+          src = ".config/niri/host-${host}.kdl";
+          target = ".config/niri/host.kdl";
+        }
+      ];
+    }
+    // mkDotfileLink {
+      name = "noctalia";
+      paths = [
+        ".config/noctalia/colorschemes"
+        {
+          src = ".config/noctalia/settings-${host}.json";
+          target = ".config/noctalia/settings.json";
+        }
+      ];
+    };
 
   vmCyberLinks = lib.foldl' lib.recursiveUpdate { } (
     map mkDotfileLink [
@@ -217,8 +188,15 @@ in
     home.file =
       headlessLinks
       // lib.optionalAttrs (cfg.role == "workstation") workstationLinks
-      // lib.optionalAttrs (cfg.host == "desktop") desktopLinks
-      // lib.optionalAttrs (cfg.host == "framework") frameworkLinks
+      // (
+        if hasShellSessions then
+          workstationHostLinks cfg.host
+        else
+          mkDotfileLink {
+            name = "niri";
+            paths = [ ".config/niri/config.kdl" ];
+          }
+      )
       // lib.optionalAttrs (cfg.host == "vm-cyber") vmCyberLinks;
   };
 }
