@@ -12,7 +12,7 @@ in
   options.custom.roles.headless.networking = with lib; {
     enable = mkEnableOption "Enable headless networking role";
     trustedInterfaces = mkOption {
-      type = types.listOf types.str;
+      type = types.listOf types.nonEmptyStr;
       default = [ ];
       description = "Interfaces allowed to access exposed ports; empty means global.";
     };
@@ -20,10 +20,6 @@ in
 
   config = lib.mkIf cfg.enable {
     assertions = [
-      {
-        assertion = lib.all (iface: iface != "") cfg.trustedInterfaces;
-        message = "trustedInterfaces must not contain empty interface names.";
-      }
       {
         assertion = lib.length cfg.trustedInterfaces == lib.length (lib.unique cfg.trustedInterfaces);
         message = "trustedInterfaces must not contain duplicates.";

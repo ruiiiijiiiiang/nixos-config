@@ -16,12 +16,12 @@ in
   options.custom.platforms.mini-pc.networking = with lib; {
     enable = mkEnableOption "Enable Mini PC networking";
     lanInterface = mkOption {
-      type = types.nullOr types.str;
+      type = types.nullOr types.nonEmptyStr;
       default = null;
       description = "LAN interface name.";
     };
     wlanInterface = mkOption {
-      type = types.nullOr types.str;
+      type = types.nullOr types.nonEmptyStr;
       default = null;
       description = "WLAN interface name.";
     };

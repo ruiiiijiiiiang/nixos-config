@@ -1,6 +1,8 @@
+{ consts, ... }:
 let
   hostName = "vm-public";
   lanInterface = "lan0";
+  inherit (consts) addresses;
 in
 {
   system.stateVersion = "25.11";
@@ -60,6 +62,10 @@ in
       };
 
       security = {
+        crowdsec = {
+          enable = true;
+          listenAddress = addresses.localhost;
+        };
         fail2ban.enable = true;
         krawl.enable = true;
         wazuh.agent.enable = true;

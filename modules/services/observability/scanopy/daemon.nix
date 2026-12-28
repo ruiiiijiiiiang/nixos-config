@@ -12,7 +12,7 @@ in
   options.custom.services.observability.scanopy.daemon = with lib; {
     enable = mkEnableOption "Enable Scanopy daemon";
     serverAddress = mkOption {
-      type = types.str;
+      type = types.nonEmptyStr;
       default = addresses.localhost;
       description = "Scanopy server address.";
     };
@@ -30,10 +30,6 @@ in
       {
         assertion = cfg.envFile != null;
         message = "Scanopy daemon requires envFile.";
-      }
-      {
-        assertion = cfg.serverAddress != "";
-        message = "Scanopy daemon serverAddress must not be empty.";
       }
     ];
 

@@ -15,20 +15,13 @@ in
   options.custom.services.observability.dockhand.agent = with lib; {
     enable = mkEnableOption "Enable Dockhand agent";
     interface = mkOption {
-      type = types.nullOr types.str;
+      type = types.nullOr types.nonEmptyStr;
       default = null;
       description = "Interface allowed to access agent port.";
     };
   };
 
   config = lib.mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = cfg.interface == null || cfg.interface != "";
-        message = "Dockhand agent interface must not be empty when set.";
-      }
-    ];
-
     age.secrets = {
       dockhand-agent-crt = {
         file = secretsDir + "/observability/dockhand/agent-crt.age";

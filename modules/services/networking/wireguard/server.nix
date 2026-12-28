@@ -10,6 +10,7 @@ let
   inherit (helpers) getHostAddress;
   inherit (keys) wg;
   inherit (consts) addresses ports;
+  inherit (config.custom.services.networking) router;
   cfg = config.custom.services.networking.wireguard.server;
 in
 {
@@ -21,13 +22,15 @@ in
       description = "WireGuard server private key path.";
     };
     wanInterface = mkOption {
-      type = types.nullOr types.str;
-      default = null;
+      type = types.nullOr types.nonEmptyStr;
+      default = router.wanInterface;
+      defaultText = literalExpression "config.custom.services.networking.router.wanInterface";
       description = "WAN interface name.";
     };
     lanInterface = mkOption {
-      type = types.nullOr types.str;
-      default = null;
+      type = types.nullOr types.nonEmptyStr;
+      default = router.lanInterface;
+      defaultText = literalExpression "config.custom.services.networking.router.lanInterface";
       description = "LAN interface name.";
     };
     wgInterface = mkOption {
@@ -89,7 +92,7 @@ in
         message = "WireGuard server interface names must not overlap.";
       }
       {
-        assertion = config.custom.services.networking.router.enable;
+        assertion = router.enable;
         message = "WireGuard server requires networking.router.enable for forwarding rules.";
       }
     ];

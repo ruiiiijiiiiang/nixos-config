@@ -203,6 +203,7 @@ rec {
       fqdn,
       port,
       extraConfig ? "",
+      krawlProtection ? false,
     }:
     {
       useACMEHost = fqdn;
@@ -214,6 +215,14 @@ rec {
         proxyWebsockets = true;
         inherit extraConfig;
       };
+    }
+    // lib.optionalAttrs krawlProtection {
+      extraConfig = /* nginx */ ''
+        set_real_ip_from ${addresses.localhost};
+        real_ip_header CF-Connecting-IP;
+
+        if ($krawl_banned) { return 403; }
+      '';
     };
 
   parsePciAddress =

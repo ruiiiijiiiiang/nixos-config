@@ -15,12 +15,12 @@ in
   options.custom.platforms.vm.networking = with lib; {
     enable = mkEnableOption "Enable VM networking config";
     lanInterface = mkOption {
-      type = types.nullOr types.str;
+      type = types.nullOr types.nonEmptyStr;
       default = null;
       description = "LAN interface name.";
     };
     wanInterface = mkOption {
-      type = types.nullOr types.str;
+      type = types.nullOr types.nonEmptyStr;
       default = null;
       description = "WAN interface name.";
     };

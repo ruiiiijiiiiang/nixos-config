@@ -105,7 +105,7 @@ in
   options.custom.services.networking.dns = with lib; {
     enable = mkEnableOption "Enable Unbound + Pi-hole DNS";
     interface = mkOption {
-      type = types.nullOr types.str;
+      type = types.nullOr types.nonEmptyStr;
       default = null;
       description = "Interface name for DNS and VIP.";
     };

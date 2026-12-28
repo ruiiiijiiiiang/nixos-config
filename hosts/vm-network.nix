@@ -1,11 +1,9 @@
 {
   secretsDir,
   config,
-  consts,
   ...
 }:
 let
-  inherit (consts) addresses;
   hostName = "vm-network";
   wanInterface = "wan0";
   lanInterface = "lan0";
@@ -88,11 +86,7 @@ in
 
         wireguard.server = {
           enable = true;
-          inherit
-            wanInterface
-            lanInterface
-            wgInterface
-            ;
+          inherit wgInterface;
           privateKeyFile = config.age.secrets.wireguard-server-private-key.path;
           peers = [
             {
@@ -153,7 +147,6 @@ in
         crowdsec = {
           enable = true;
           isBouncer = true;
-          serverAddress = addresses.localhost;
           bouncerApiKeyFile = config.age.secrets.crowdsec-bouncer.path;
         };
         fail2ban.enable = true;

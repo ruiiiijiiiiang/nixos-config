@@ -237,12 +237,12 @@ in
   options.custom.services.networking.router = with lib; {
     enable = mkEnableOption "Enable router role";
     wanInterface = mkOption {
-      type = types.nullOr types.str;
+      type = types.nullOr types.nonEmptyStr;
       default = null;
       description = "WAN interface name.";
     };
     lanInterface = mkOption {
-      type = types.nullOr types.str;
+      type = types.nullOr types.nonEmptyStr;
       default = null;
       description = "LAN interface name.";
     };

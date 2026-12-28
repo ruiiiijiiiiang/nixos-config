@@ -14,20 +14,13 @@ in
   options.custom.services.observability.loki.agent = with lib; {
     enable = mkEnableOption "Enable Loki log agent";
     serverAddress = mkOption {
-      type = types.str;
+      type = types.nonEmptyStr;
       default = getHostAddress "vm-monitor";
       description = "Loki server address.";
     };
   };
 
   config = lib.mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = cfg.serverAddress != "";
-        message = "Loki agent serverAddress must not be empty.";
-      }
-    ];
-
     services.alloy = {
       enable = true;
       extraFlags = [ "--disable-reporting" ];

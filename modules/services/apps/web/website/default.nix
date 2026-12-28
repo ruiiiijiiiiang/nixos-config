@@ -15,6 +15,7 @@ let
     username
     ;
   inherit (helpers) mkVirtualHost;
+  inherit (config.custom.services) security;
   cfg = config.custom.services.apps.web.website;
   fqdn = "${subdomains.${config.networking.hostName}.website}.${domain}";
 in
@@ -68,22 +69,30 @@ in
       "d /var/lib/website 0775 ${username} wheel -"
     ];
 
-    services.nginx.virtualHosts."${fqdn}" = mkVirtualHost {
-      inherit fqdn;
-      port = ports.website;
-      extraConfig = ''
-        allow all;
-        limit_req zone=website_req_limit burst=10 nodelay;
-        limit_conn website_conn_limit 20;
-
-        keepalive_timeout 10;
-        send_timeout 10;
-        server_tokens off;
-
-        location ~* \.php$ { return 404; }
-        location ~* ^/wp- { return 404; }
-        location = /xmlrpc.php { return 404; }
+    services.nginx = {
+      appendHttpConfig = /* nginx */ ''
+        limit_req_zone $binary_remote_addr zone=website_req_limit:10m rate=1r/s;
+        limit_conn_zone $binary_remote_addr zone=website_conn_limit:10m;
       '';
+
+      virtualHosts."${fqdn}" = mkVirtualHost {
+        inherit fqdn;
+        port = ports.website;
+        krawlProtection = security.krawl.enable && security.crowdsec.enable;
+        extraConfig = /* nginx */ ''
+          allow all;
+          limit_req zone=website_req_limit burst=10 nodelay;
+          limit_conn website_conn_limit 20;
+
+          keepalive_timeout 10;
+          send_timeout 10;
+          server_tokens off;
+
+          location ~* \.php$ { return 404; }
+          location ~* ^/wp- { return 404; }
+          location = /xmlrpc.php { return 404; }
+        '';
+      };
     };
   };
 }

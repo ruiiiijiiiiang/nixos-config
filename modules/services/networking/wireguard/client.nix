@@ -85,7 +85,7 @@ in
   options.custom.services.networking.wireguard.client = with lib; {
     enable = mkEnableOption "Enable WireGuard client";
     wgInterface = mkOption {
-      type = types.str;
+      type = types.nonEmptyStr;
       description = "WireGuard interface name.";
       default = "wg0";
     };
@@ -140,10 +140,6 @@ in
       {
         assertion = cfg.privateKeyFile != null && cfg.presharedKeyFile != null;
         message = "WireGuard client requires privateKeyFile and presharedKeyFile.";
-      }
-      {
-        assertion = cfg.wgInterface != "";
-        message = "WireGuard client interface name must not be empty.";
       }
       {
         assertion = cfg.allowedIPs != [ ];

@@ -13,10 +13,15 @@ in
     enable = mkEnableOption "Enable CrowdSec agent";
     isBouncer = mkEnableOption "Enable nftables bouncer on this host";
     isServer = mkEnableOption "Enable the LAPI server on this host";
+    listenAddress = mkOption {
+      type = types.nonEmptyStr;
+      default = addresses.any;
+      description = "Local address on which the CrowdSec LAPI listens.";
+    };
     serverAddress = mkOption {
-      type = types.nullOr types.str;
-      default = null;
-      description = "CrowdSec LAPI server address.";
+      type = types.nonEmptyStr;
+      default = addresses.localhost;
+      description = "Address of the CrowdSec LAPI used by the firewall bouncer.";
     };
     bouncerApiKeyFile = mkOption {
       type = types.nullOr types.path;
@@ -26,27 +31,12 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    assertions =
-      (lib.optionals cfg.isBouncer [
-        {
-          assertion = cfg.serverAddress != null;
-          message = "CrowdSec bouncer requires serverAddress.";
-        }
-        {
-          assertion = cfg.serverAddress != "";
-          message = "CrowdSec bouncer serverAddress must not be empty.";
-        }
-        {
-          assertion = cfg.bouncerApiKeyFile != null;
-          message = "CrowdSec bouncer requires bouncerApiKeyFile.";
-        }
-      ])
-      ++ [
-        {
-          assertion = cfg.serverAddress == null || cfg.serverAddress != "";
-          message = "CrowdSec serverAddress must not be empty when set.";
-        }
-      ];
+    assertions = lib.optionals cfg.isBouncer [
+      {
+        assertion = cfg.bouncerApiKeyFile != null;
+        message = "CrowdSec bouncer requires bouncerApiKeyFile.";
+      }
+    ];
 
     services = {
       crowdsec = {
@@ -106,10 +96,7 @@ in
               labels.type = "home-assistant";
             });
 
-          config.api.server = {
-            # enable = cfg.isServer;
-            listen_uri = "${addresses.any}:${toString ports.crowdsec.lapi}";
-          };
+          config.api.server.listen_uri = "${cfg.listenAddress}:${toString ports.crowdsec.lapi}";
         };
       };
 

@@ -124,9 +124,11 @@ The network relies on a high-availability DNS cluster between `vm-network` and `
 
 ### External Access
 
-To maintain a zero-exposure posture, all external access is brokered by **Cloudflare Tunnels**. This architecture ensures that no ports are open on the WAN interface (besides WireGuard), completely eliminating the need for traditional port forwarding. The `cloudflared` services on `vm-network` and `cloud-observe` establish encrypted outbound connections to the Cloudflare edge, securely routing public subdomains to their respective origins. Services hosted in the DMZ (VLAN 88) use the home tunnel; `gatus.ruijiang.me` and `ntfy.ruijiang.me` use the dedicated cloud-observe tunnel. Infra and Home services remain isolated from external access.
+To maintain a zero-exposure posture, all external access is brokered by **Cloudflare Tunnels**. This architecture ensures that no ports are open on the WAN interface (besides WireGuard), completely eliminating the need for traditional port forwarding. The `cloudflared` services on `vm-network` and `cloud-observe` establish encrypted outbound connections to the Cloudflare edge, securely routing public subdomains to their respective origins. Infra and Home services remain isolated from external access.
 
 Furthermore, all web-facing services are placed behind an **Nginx reverse proxy**, which acts as a unified gateway. SSL/TLS certificates are automatically provisioned and managed by **ACME (Let's Encrypt)**, leveraging Cloudflare for DNS challenges, ensuring robust, always-on encryption without manual intervention.
+
+The **Krawl** honeypot detects malicious web traffic and exports attacker IPs to **CrowdSec** as time-limited bans. **Nginx** enforces those bans using the original visitor IP passed through the Cloudflare Tunnel.
 
 ### Cloud Observability Edge
 

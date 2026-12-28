@@ -14,20 +14,13 @@ in
   options.custom.services.observability.beszel.agent = with lib; {
     enable = mkEnableOption "Enable Beszel agent";
     interface = mkOption {
-      type = types.nullOr types.str;
+      type = types.nullOr types.nonEmptyStr;
       default = null;
       description = "Interface allowed to access agent port.";
     };
   };
 
   config = lib.mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = cfg.interface == null || cfg.interface != "";
-        message = "Beszel agent interface must not be empty when set.";
-      }
-    ];
-
     services = {
       beszel.agent = {
         enable = true;

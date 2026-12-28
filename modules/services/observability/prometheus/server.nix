@@ -17,7 +17,6 @@ let
     ntfy-topics
     ;
   inherit (helpers)
-    getHostAddress
     mkVirtualHost
     anyHostEnabled
     ;
@@ -59,7 +58,7 @@ let
         in
         {
           targets = [
-            "${if scrapeAddress != null then scrapeAddress else getHostAddress hostname}:${toString port}"
+            "${scrapeAddress}:${toString port}"
           ];
           labels.hostname = hostname;
         }

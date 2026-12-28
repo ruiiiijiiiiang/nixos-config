@@ -7,19 +7,22 @@
 }:
 let
   inherit (consts) addresses;
+  inherit (config.custom.services.networking) router;
   cfg = config.custom.services.security.suricata;
 in
 {
   options.custom.services.security.suricata = with lib; {
     enable = mkEnableOption "Enable Suricata IDS/IPS";
     wanInterface = mkOption {
-      type = types.nullOr types.str;
-      default = null;
+      type = types.nullOr types.nonEmptyStr;
+      default = router.wanInterface;
+      defaultText = literalExpression "config.custom.services.networking.router.wanInterface";
       description = "WAN interface name.";
     };
     lanInterface = mkOption {
-      type = types.nullOr types.str;
-      default = null;
+      type = types.nullOr types.nonEmptyStr;
+      default = router.lanInterface;
+      defaultText = literalExpression "config.custom.services.networking.router.lanInterface";
       description = "LAN interface name.";
     };
     infraInterface = mkOption {
@@ -46,7 +49,7 @@ in
         message = "Suricata requires WAN and LAN interfaces.";
       }
       {
-        assertion = config.custom.services.networking.router.enable;
+        assertion = router.enable;
         message = "Suricata requires networking.router.enable.";
       }
       {

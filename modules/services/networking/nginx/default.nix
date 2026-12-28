@@ -52,6 +52,8 @@ in
         recommendedGzipSettings = true;
         recommendedOptimisation = true;
 
+        checkConfig.skips = lib.mkOptionDefault [ "return_bypasses_allow_deny" ];
+
         appendHttpConfig = /* nginx */ ''
           ${lib.optionalString accessLogEnabled /* nginx */ ''
             # Nginx reports request time in seconds with millisecond precision.
@@ -103,15 +105,6 @@ in
             }
           ''}
 
-          ${lib.optionalString config.custom.services.apps.tools.microbin.enable ''
-            limit_req_zone $binary_remote_addr zone=microbin_req_limit:10m rate=1r/s;
-            limit_conn_zone $binary_remote_addr zone=microbin_conn_limit:10m;
-          ''}
-
-          ${lib.optionalString config.custom.services.apps.web.website.enable ''
-            limit_req_zone $binary_remote_addr zone=website_req_limit:10m rate=1r/s;
-            limit_conn_zone $binary_remote_addr zone=website_conn_limit:10m;
-          ''}
         '';
 
         virtualHosts."_" = {

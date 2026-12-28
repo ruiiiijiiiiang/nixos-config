@@ -21,27 +21,20 @@ in
     smartctl.enable = mkEnableOption "Enable Prometheus Smartctl exporter";
     wireguard.enable = mkEnableOption "Enable Prometheus WireGuard exporter";
     interface = mkOption {
-      type = types.nullOr types.str;
+      type = types.nullOr types.nonEmptyStr;
       default = null;
       description = "Interface allowed to access exporter ports.";
     };
     scrapeAddress = mkOption {
-      type = types.nullOr types.str;
-      default = null;
-      description = "Address Prometheus uses to scrape this host; null resolves the host's primary internal address.";
+      type = types.nonEmptyStr;
+      default = getHostAddress config.networking.hostName;
+      defaultText = literalExpression "getHostAddress config.networking.hostName";
+      description = "Address Prometheus uses to scrape this host.";
     };
   };
 
   config = {
     assertions = [
-      {
-        assertion = cfg.interface == null || cfg.interface != "";
-        message = "Prometheus exporters interface must not be empty when set.";
-      }
-      {
-        assertion = cfg.scrapeAddress == null || cfg.scrapeAddress != "";
-        message = "Prometheus exporters scrapeAddress must not be empty when set.";
-      }
       {
         assertion = (!cfg.libvirt.enable) || config.custom.services.infra.hypervisor.enable;
         message = "Prometheus Libvirt exporter requires infra.hypervisor.enable.";
@@ -113,8 +106,7 @@ in
 
       crowdsec.settings.config.prometheus = lib.mkIf cfg.crowdsec.enable {
         enabled = true;
-        listen_addr =
-          if cfg.scrapeAddress != null then cfg.scrapeAddress else getHostAddress config.networking.hostName;
+        listen_addr = cfg.scrapeAddress;
         listen_port = ports.prometheus.exporters.crowdsec;
       };
     };
