@@ -43,11 +43,13 @@ in
         "https://cache.ruijiang.me"
         "https://nix-community.cachix.org"
         "https://cache.numtide.com"
+        "https://mandara.cachix.org"
       ];
       trusted-public-keys = [
         "cache.ruijiang.me-1:uSB517/xV6UnlCkzOYvmCSRG0sOqPPAGla5tY4iSQf0="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+        "mandara.cachix.org-1:oOp26vScHzVwCDKAGScpvgPFE8r06UQpDyCdA5u1gh8="
       ];
       http2 = false;
       connect-timeout = 10;

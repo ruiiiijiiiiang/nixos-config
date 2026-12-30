@@ -186,6 +186,8 @@ in
       kdeconnect.enable = true;
       mandara = {
         enable = true;
+        package = inputs.mandara.packages.${pkgs.stdenv.hostPlatform.system}.mandara;
+        binaryCache.enable = true;
         services.enable = false;
       };
       niri = {
